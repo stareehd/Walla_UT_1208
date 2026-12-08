@@ -1,10 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script type="text/javascript">
+<!doctype html><html><head>
+<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zpohfee6qk");
-</script></head><body>
+    })(window, document, "clarity", "script", "zp4pcldkdr");
+</script>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>데이로그 설문 Hi-fi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="only light">
@@ -571,6 +573,19 @@ body.ut .utexit{display:block}
 .rbars{padding-top:48px}
 .rtap{inset:90px 0 0}
 body.ut .wrap{grid-template-columns:399px}
+/* UT 모드 · 실제 폰: 가짜 상태 표시줄을 숨기고 실제 상태 표시줄(세이프 에어리어) 아래부터 화면 시작 */
+@media(max-width:440px){
+body.ut .phone{height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body.ut .sbar,body.ut .home{display:none!important}
+body.ut .st-hero{margin-top:0;padding-top:20px}
+body.ut .rc{margin-top:0;padding-top:0}
+body.ut .focus,body.ut .editor{padding-top:8px}
+body.ut .rbars{padding-top:12px}
+body.ut .rtap{inset:56px 0 0}
+body.ut .qh,body.ut .rhead,body.ut .mbar{padding-top:8px}
+body.ut .setg>.qtop{padding-top:8px!important}
+body.ut .foot{padding-bottom:16px}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 
@@ -1152,7 +1167,7 @@ document.addEventListener('click',e=>{
   }
 });
 $('navSel').addEventListener('change',e=>{stg=0;go(e.target.value);});
-
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ut')){e.preventDefault();setUT(false);}});
 function setUT(on){document.body.classList.toggle('ut',on);if(!on){twice=null;stg=0;}if(!on&&location.hash)history.replaceState(null,'',location.pathname+location.search);}
 
 /* ---------- nav + panel ---------- */
@@ -1173,7 +1188,7 @@ function renderPanel(){
 /* ---------- boot ---------- */
 function boot(){
   const h=location.hash.replace('#','');const om={'ut-b-first':'bl','ut-loading-first':'lb','ut-letter-b':'bl','ut-loading':'lb'};
-  {let o=om[h]||(Math.random()<.5?'bl':'lb');twice=o;cond=ORDS[o][0];stg=1;document.body.classList.add('ut');go('start');S.round=1;return;}
+  if(h.startsWith('ut-')){let o=om[h]||(Math.random()<.5?'bl':'lb');twice=o;cond=ORDS[o][0];stg=1;document.body.classList.add('ut');go('start');S.round=1;return;}
   go('start');
 }
 boot();
